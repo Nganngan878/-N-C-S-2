@@ -22,10 +22,6 @@ class StaffAppointmentManagementTest extends TestCase
         $approved = $this->createAppointment('approved', TrangThaiLichHen::DA_DUYET);
 
         $this->actingAs($staff)
-            ->get(route('nhan-vien.dashboard'))
-            ->assertRedirect(route('nhan-vien.lich-hen.index'));
-
-        $this->actingAs($staff)
             ->get(route('nhan-vien.lich-hen.index', [
                 'tu_khoa' => 'Bệnh nhân pending',
                 'ngay' => $pending->ngay_kham->toDateString(),

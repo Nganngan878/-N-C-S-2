@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\ChuyenKhoaController;
 use App\Http\Controllers\DatLichController;
 use App\Http\Controllers\LichHenController;
+use App\Http\Controllers\Staff\DashboardController;
 use App\Http\Controllers\Staff\LichHenController as StaffLichHenController;
 use App\Http\Controllers\Staff\LoginController as StaffLoginController;
 use App\Http\Controllers\TimBacSiController;
@@ -53,7 +54,7 @@ Route::middleware('guest')->group(function () {
 
 Route::get('/', fn () => view('auth.home'))->name('trang-chu');
 
-Route::get('/nhan-vien', fn () => redirect()->route('nhan-vien.lich-hen.index'))
+Route::get('/nhan-vien', [DashboardController::class, 'index'])
     ->middleware(['auth', 'vai_tro:NHAN_VIEN'])
     ->name('nhan-vien.dashboard');
 
