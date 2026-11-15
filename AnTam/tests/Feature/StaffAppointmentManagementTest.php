@@ -19,6 +19,7 @@ class StaffAppointmentManagementTest extends TestCase
     {
         $staff = $this->createAccount('staff', VaiTro::NHAN_VIEN);
         $pending = $this->createAppointment('pending', TrangThaiLichHen::CHO_DUYET);
+        $otherPending = $this->createAppointment('other-pending', TrangThaiLichHen::CHO_DUYET);
         $approved = $this->createAppointment('approved', TrangThaiLichHen::DA_DUYET);
 
         $this->actingAs($staff)
@@ -26,11 +27,27 @@ class StaffAppointmentManagementTest extends TestCase
                 'tu_khoa' => 'Bệnh nhân pending',
                 'ngay' => $pending->ngay_kham->toDateString(),
                 'trang_thai' => TrangThaiLichHen::CHO_DUYET->value,
+                'ma_bac_si' => $pending->ma_bac_si,
+                'ma_chuyen_khoa' => $pending->bacSi->ma_chuyen_khoa,
             ]))
             ->assertOk()
             ->assertSee($pending->phieuDat->ma_phieu)
             ->assertSee($pending->benhNhan->ho_ten)
+            ->assertSee('Tất cả bác sĩ')
+            ->assertSee('Tất cả chuyên khoa')
             ->assertDontSee($approved->phieuDat->ma_phieu);
+
+        $this->get(route('nhan-vien.lich-hen.index', ['ma_bac_si' => $pending->ma_bac_si]))
+            ->assertOk()
+            ->assertSee($pending->phieuDat->ma_phieu)
+            ->assertDontSee($otherPending->phieuDat->ma_phieu);
+
+        $this->get(route('nhan-vien.lich-hen.index', [
+            'ma_chuyen_khoa' => $pending->bacSi->ma_chuyen_khoa,
+        ]))
+            ->assertOk()
+            ->assertSee($pending->phieuDat->ma_phieu)
+            ->assertDontSee($otherPending->phieuDat->ma_phieu);
 
         $this->get(route('nhan-vien.lich-hen.show', $pending))
             ->assertOk()

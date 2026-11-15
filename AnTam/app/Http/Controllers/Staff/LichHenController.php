@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Staff;
 use App\Enums\TrangThaiLichHen;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Staff\UpdateLichHenRequest;
+use App\Models\BacSi;
+use App\Models\ChuyenKhoa;
 use App\Models\LichHen;
 use App\Services\LichHenService;
 use Illuminate\Database\Eloquent\Builder;
@@ -19,6 +21,8 @@ class LichHenController extends Controller
             'tu_khoa' => ['nullable', 'string', 'max:100'],
             'ngay' => ['nullable', 'date_format:Y-m-d'],
             'trang_thai' => ['nullable', Rule::enum(TrangThaiLichHen::class)],
+            'ma_bac_si' => ['nullable', 'integer', 'exists:bac_si,id'],
+            'ma_chuyen_khoa' => ['nullable', 'integer', 'exists:chuyen_khoa,id'],
         ]);
 
         $query = LichHen::query()
@@ -30,6 +34,14 @@ class LichHenController extends Controller
 
         if (filled($filters['ngay'] ?? null)) {
             $query->whereDate('ngay_kham', $filters['ngay']);
+        }
+
+        if (filled($filters['ma_bac_si'] ?? null)) {
+            $query->where('ma_bac_si', $filters['ma_bac_si']);
+        }
+
+        if (filled($filters['ma_chuyen_khoa'] ?? null)) {
+            $query->whereHas('bacSi', fn (Builder $doctor) => $doctor->where('ma_chuyen_khoa', $filters['ma_chuyen_khoa']));
         }
 
         if (filled($filters['tu_khoa'] ?? null)) {
@@ -52,8 +64,14 @@ class LichHenController extends Controller
             ->paginate(15)
             ->withQueryString();
         $trangThai = TrangThaiLichHen::cases();
+        $bacSi = BacSi::query()
+            ->orderBy('ho_ten')
+            ->get(['id', 'ho_ten']);
+        $chuyenKhoa = ChuyenKhoa::query()
+            ->orderBy('ten_chuyen_khoa')
+            ->get(['id', 'ten_chuyen_khoa']);
 
-        return view('nhan-vien.lich-hen.index', compact('lichHen', 'trangThai'));
+        return view('nhan-vien.lich-hen.index', compact('bacSi', 'chuyenKhoa', 'lichHen', 'trangThai'));
     }
 
     public function show(LichHen $lichHen)

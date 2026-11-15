@@ -22,6 +22,8 @@ class AppointmentManagementTest extends TestCase
         $otherPatient = $this->createPatient('other');
         $pending = $this->createAppointment($patient, 'pending');
         $cancelled = $this->createAppointment($patient, 'cancelled', TrangThaiLichHen::DA_HUY);
+        $pastApproved = $this->createAppointment($patient, 'past-approved', TrangThaiLichHen::DA_DUYET, true);
+        $futureApproved = $this->createAppointment($patient, 'future-approved', TrangThaiLichHen::DA_DUYET);
         $otherAppointment = $this->createAppointment($otherPatient, 'private');
 
         $this->actingAs($patient)
@@ -35,6 +37,21 @@ class AppointmentManagementTest extends TestCase
             ->assertOk()
             ->assertSee($cancelled->phieuDat->ma_phieu)
             ->assertDontSee($pending->phieuDat->ma_phieu);
+
+        $this->get(route('lich-hen.index', ['ngay' => $pastApproved->ngay_kham->toDateString()]))
+            ->assertOk()
+            ->assertSee($pastApproved->phieuDat->ma_phieu)
+            ->assertDontSee($pending->phieuDat->ma_phieu)
+            ->assertDontSee($cancelled->phieuDat->ma_phieu)
+            ->assertDontSee($futureApproved->phieuDat->ma_phieu);
+
+        $this->get(route('lich-hen.index', [
+            'ngay' => $pastApproved->ngay_kham->toDateString(),
+            'trang_thai' => TrangThaiLichHen::DA_DUYET->value,
+        ]))
+            ->assertOk()
+            ->assertSee($pastApproved->phieuDat->ma_phieu)
+            ->assertDontSee($futureApproved->phieuDat->ma_phieu);
 
         $this->get(route('lich-hen.show', $pending))
             ->assertOk()

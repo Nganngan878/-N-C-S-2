@@ -13,6 +13,7 @@ class LichHenController extends Controller
     public function index(Request $request)
     {
         $filters = $request->validate([
+            'ngay' => ['nullable', 'date_format:Y-m-d'],
             'trang_thai' => ['nullable', Rule::enum(TrangThaiLichHen::class)],
         ]);
         $benhNhan = $request->user()->benhNhan;
@@ -23,6 +24,10 @@ class LichHenController extends Controller
 
         if (filled($filters['trang_thai'] ?? null)) {
             $query->where('trang_thai', $filters['trang_thai']);
+        }
+
+        if (filled($filters['ngay'] ?? null)) {
+            $query->whereDate('ngay_kham', $filters['ngay']);
         }
 
         $lichHen = $query

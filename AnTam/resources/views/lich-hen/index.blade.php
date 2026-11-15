@@ -15,11 +15,25 @@
         <p>Theo dõi lịch khám, mã phiếu và trạng thái xử lý.</p>
     </div>
 
+    <form method="GET" action="{{ route('lich-hen.index') }}" class="panel filter-bar appointment-date-filter">
+        <label for="ngay-kham">Lọc theo ngày khám
+            <input id="ngay-kham" type="date" name="ngay" value="{{ request('ngay') }}">
+        </label>
+        @if(request()->filled('trang_thai'))
+            <input type="hidden" name="trang_thai" value="{{ request('trang_thai') }}">
+        @endif
+        <button class="button" type="submit">{!! icon('search') !!} Lọc ngày</button>
+        @if(request()->hasAny(['ngay', 'trang_thai']))
+            <a href="{{ route('lich-hen.index') }}" class="button button-outline">Xóa bộ lọc</a>
+        @endif
+    </form>
+
+    @php($boLocNgay = request()->filled('ngay') ? ['ngay' => request('ngay')] : [])
     <nav class="tabs" aria-label="Lọc theo trạng thái lịch hẹn">
-        <a href="{{ route('lich-hen.index') }}" @class(['tab', 'active' => !request('trang_thai')])>Tất cả</a>
+        <a href="{{ route('lich-hen.index', $boLocNgay) }}" @class(['tab', 'active' => !request('trang_thai')])>Tất cả</a>
         @foreach(\App\Enums\TrangThaiLichHen::cases() as $trangThai)
             <a
-                href="{{ route('lich-hen.index', ['trang_thai' => $trangThai->value]) }}"
+                href="{{ route('lich-hen.index', array_merge($boLocNgay, ['trang_thai' => $trangThai->value])) }}"
                 @class(['tab', 'active' => request('trang_thai') === $trangThai->value])
             >{{ $trangThai->label() }}</a>
         @endforeach
@@ -28,7 +42,13 @@
     @if($lichHen->isEmpty())
         <section class="panel empty-state">
             {!! icon('calendar') !!}
-            <h2>{{ request('trang_thai') ? 'Không có lịch hẹn ở trạng thái này' : 'Bạn chưa có lịch hẹn' }}</h2>
+            <h2>
+                @if(request()->hasAny(['trang_thai', 'ngay']))
+                    Không có lịch hẹn phù hợp với bộ lọc
+                @else
+                    Bạn chưa có lịch hẹn
+                @endif
+            </h2>
             <p>Chọn bác sĩ và khung giờ phù hợp để bắt đầu đặt lịch khám.</p>
             <a class="button" href="{{ route('bac-si.index') }}">Tìm bác sĩ {!! icon('arrow') !!}</a>
         </section>

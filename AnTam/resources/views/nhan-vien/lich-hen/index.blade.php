@@ -36,6 +36,26 @@
         <label for="ngay-kham">Ngày khám
             <input id="ngay-kham" type="date" name="ngay" value="{{ request('ngay') }}">
         </label>
+        <label for="ma-bac-si">Bác sĩ
+            <select id="ma-bac-si" name="ma_bac_si">
+                <option value="">Tất cả bác sĩ</option>
+                @foreach($bacSi as $bacSiItem)
+                    <option value="{{ $bacSiItem->id }}" @selected((string) request('ma_bac_si') === (string) $bacSiItem->id)>
+                        {{ $bacSiItem->ho_ten }}
+                    </option>
+                @endforeach
+            </select>
+        </label>
+        <label for="ma-chuyen-khoa">Chuyên khoa
+            <select id="ma-chuyen-khoa" name="ma_chuyen_khoa">
+                <option value="">Tất cả chuyên khoa</option>
+                @foreach($chuyenKhoa as $chuyenKhoaItem)
+                    <option value="{{ $chuyenKhoaItem->id }}" @selected((string) request('ma_chuyen_khoa') === (string) $chuyenKhoaItem->id)>
+                        {{ $chuyenKhoaItem->ten_chuyen_khoa }}
+                    </option>
+                @endforeach
+            </select>
+        </label>
         <label for="trang-thai">Trạng thái
             <select id="trang-thai" name="trang_thai">
                 <option value="">Tất cả trạng thái</option>
@@ -47,7 +67,7 @@
             </select>
         </label>
         <button class="button" type="submit">{!! icon('search') !!} Tra cứu</button>
-        @if(request()->hasAny(['tu_khoa', 'ngay', 'trang_thai']))
+        @if(request()->hasAny(['tu_khoa', 'ngay', 'ma_bac_si', 'ma_chuyen_khoa', 'trang_thai']))
             <a href="{{ route('nhan-vien.lich-hen.index') }}" class="button button-outline">Xóa lọc</a>
         @endif
     </form>
