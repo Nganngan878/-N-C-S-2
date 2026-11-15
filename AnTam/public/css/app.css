@@ -91,6 +91,28 @@ a[aria-disabled="true"] { color: var(--muted); cursor: default; }
 .header-login .icon { width: 17px; height: 17px; }
 .menu-toggle { display: none; place-items: center; padding: 10px; border: 0; background: transparent; color: var(--ink); }
 
+/* Homepage */
+.home-hero { overflow: hidden; background: linear-gradient(115deg, #f2f1e9 0%, #f7f8f2 60%, #e8f0e5 100%); border-bottom: 1px solid #e3e9dd; }
+.home-hero-inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(250px, .85fr); align-items: center; gap: 48px; min-height: 390px; padding-block: 54px; }
+.home-copy { max-width: 620px; }
+.home-copy h1 { margin-bottom: 20px; font-size: clamp(36px, 4vw, 52px); line-height: 1.22; letter-spacing: -1.5px; }
+.home-copy > p { max-width: 510px; color: #49664f; }
+.home-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.home-illustration { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 250px; padding: 30px; border: 1px solid #dce5d8; border-radius: 22px; background: #ffffffb8; color: var(--brand); box-shadow: var(--shadow-soft); }
+.home-illustration > .icon { width: 76px; height: 76px; margin-bottom: 18px; stroke-width: 1.2; }
+.home-illustration > span { color: var(--ink); font-size: 24px; font-weight: 650; }
+.home-illustration > small { margin-top: 4px; color: var(--muted); font-size: 12px; }
+.home-features { padding-block: 55px 64px; }
+.home-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.home-feature-card { padding: 25px; border: 1px solid var(--border); border-radius: 13px; background: #fff; }
+.home-feature-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 18px; border: 1px solid #e2ebd9; border-radius: 14px; background: var(--sage); color: var(--brand); }
+.home-feature-icon .icon { width: 24px; height: 24px; }
+.home-feature-card h3 { margin-bottom: 8px; }
+.home-feature-card p { color: var(--muted); font-size: 13px; }
+.home-account, .home-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 60px; padding: 28px 30px; border: 1px solid #dce7d2; border-radius: 14px; background: #eef3e7; }
+.home-account h2, .home-cta h2 { margin-bottom: 6px; font-size: 21px; }
+.home-account p, .home-cta p { font-size: 13px; }
+
 /* Home: preserve the hospital image and the ivory/teal palette. */
 .hospital-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--ivory) url('../img/hospital-hero.png') center / cover no-repeat; border-radius: 0 0 24px 24px; }
 .hospital-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #f2f1e9fc 0%, #f2f1e9f2 27%, #f2f1e9c7 43%, #f2f1e94a 60%, transparent 77%); }
@@ -366,6 +388,9 @@ tbody tr:last-child td { border-bottom: 0; }
   .main-nav { gap: 15px; }
   .main-nav a { font-size: 12px; }
   .header-login { padding-inline: 11px; font-size: 12px; }
+  .home-hero-inner { gap: 28px; }
+  .home-feature-grid { gap: 14px; }
+  .home-feature-card { padding: 20px; }
   .hospital-hero-inner { min-height: 500px; padding-block: 45px 85px; }
   .hero-copy { max-width: 490px; }
   .hospital-hero h1 { font-size: 41px; }
@@ -434,6 +459,13 @@ tbody tr:last-child td { border-bottom: 0; }
   .header-login { min-height: 38px; font-size: 11px; padding-inline: 11px; }
   .header-login .icon { width: 16px; height: 16px; }
   .menu-toggle { padding: 9px 0 9px 5px; }
+  .home-hero-inner { grid-template-columns: 1fr; gap: 28px; min-height: auto; padding-block: 43px; }
+  .home-copy h1 { font-size: 38px; }
+  .home-illustration { min-height: 175px; }
+  .home-illustration > .icon { width: 56px; height: 56px; margin-bottom: 10px; }
+  .home-feature-grid { grid-template-columns: 1fr; gap: 12px; }
+  .home-feature-card { padding: 20px; }
+  .home-account, .home-cta { align-items: flex-start; flex-direction: column; margin-bottom: 42px; padding: 23px; }
   .hospital-hero { background-size: auto 330px; background-position: right bottom; }
   .hospital-hero::before { background: linear-gradient(180deg, #f2f1e9 0%, #f2f1e9 43%, #f2f1e9cc 57%, #f2f1e900 79%); }
   .hospital-hero-inner { align-items: flex-start; min-height: 640px; padding-block: 36px 280px; }

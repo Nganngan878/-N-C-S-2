@@ -17,10 +17,7 @@ Route::middleware('guest')->group(function () {
         ->name('nhan-vien.login.post');
 });
 
-Route::get('/', fn () => auth()->check()
-    ? view('auth.home')
-    : redirect()->route('login'))
-    ->name('trang-chu');
+Route::get('/', fn () => view('auth.home'))->name('trang-chu');
 
 Route::get('/nhan-vien', fn () => view('auth.home'))
     ->middleware(['auth', 'vai_tro:NHAN_VIEN'])

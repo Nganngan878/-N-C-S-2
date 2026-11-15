@@ -27,8 +27,14 @@
             </a>
 
             <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
-                <a href="{{ route('login') }}">Đăng nhập</a>
-                <a href="{{ route('dang-ky') }}">Đăng ký</a>
+                <a href="{{ route('trang-chu') }}" @class(['active' => request()->routeIs('trang-chu')]) @if(request()->routeIs('trang-chu')) aria-current="page" @endif>Trang chủ</a>
+                <a href="{{ route('trang-chu') }}#tinh-nang">Khám phá</a>
+                @guest
+                    <a href="{{ route('login') }}" @class(['active' => request()->routeIs('login')]) @if(request()->routeIs('login')) aria-current="page" @endif>Đăng nhập</a>
+                    <a href="{{ route('dang-ky') }}" @class(['active' => request()->routeIs('dang-ky')]) @if(request()->routeIs('dang-ky')) aria-current="page" @endif>Đăng ký</a>
+                @else
+                    <a href="{{ route('trang-chu') }}#tai-khoan">Tài khoản</a>
+                @endguest
             </nav>
 
             @auth
