@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\ChuyenKhoaController;
 use App\Http\Controllers\DatLichController;
 use App\Http\Controllers\LichHenController;
+use App\Http\Controllers\Staff\BenhNhanController as StaffBenhNhanController;
 use App\Http\Controllers\Staff\DashboardController;
 use App\Http\Controllers\Staff\LichHenController as StaffLichHenController;
 use App\Http\Controllers\Staff\LoginController as StaffLoginController;
@@ -62,6 +63,15 @@ Route::middleware('vai_tro:NHAN_VIEN')
     ->prefix('nhan-vien')
     ->name('nhan-vien.')
     ->group(function () {
+        Route::get('/benh-nhan', [StaffBenhNhanController::class, 'index'])
+            ->name('benh-nhan.index');
+        Route::get('/benh-nhan/{benhNhan}', [StaffBenhNhanController::class, 'show'])
+            ->whereNumber('benhNhan')
+            ->name('benh-nhan.show');
+        Route::post('/benh-nhan/{benhNhan}', [StaffBenhNhanController::class, 'capNhat'])
+            ->whereNumber('benhNhan')
+            ->name('benh-nhan.cap-nhat');
+
         Route::get('/lich-hen', [StaffLichHenController::class, 'index'])
             ->name('lich-hen.index');
         Route::get('/lich-hen/{lichHen}', [StaffLichHenController::class, 'show'])

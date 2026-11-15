@@ -40,6 +40,7 @@
                     @elseif(auth()->user()->vai_tro === \App\Enums\VaiTro::NHAN_VIEN)
                         <a href="{{ route('nhan-vien.dashboard') }}" @class(['active' => request()->routeIs('nhan-vien.dashboard')]) @if(request()->routeIs('nhan-vien.dashboard')) aria-current="page" @endif>Bảng điều khiển</a>
                         <a href="{{ route('nhan-vien.lich-hen.index') }}" @class(['active' => request()->routeIs('nhan-vien.lich-hen.*')]) @if(request()->routeIs('nhan-vien.lich-hen.*')) aria-current="page" @endif>Quản lý lịch hẹn</a>
+                        <a href="{{ route('nhan-vien.benh-nhan.index') }}" @class(['active' => request()->routeIs('nhan-vien.benh-nhan.*')]) @if(request()->routeIs('nhan-vien.benh-nhan.*')) aria-current="page" @endif>Người bệnh</a>
                     @endif
                     <a href="{{ route('trang-chu') }}#tai-khoan">Tài khoản</a>
                 @endguest
