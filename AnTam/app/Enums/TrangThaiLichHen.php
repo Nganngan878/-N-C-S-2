@@ -22,4 +22,14 @@ enum TrangThaiLichHen: string
             self::DA_HUY => 'Đã hủy',
         };
     }
+
+    public function cacTrangThaiCoTheChuyenDen(): array
+    {
+        return match ($this) {
+            self::CHO_DUYET => [self::DA_DUYET, self::TU_CHOI],
+            self::DA_DUYET => [self::DA_DEN_KHAM],
+            self::DA_DEN_KHAM => [self::HOAN_THANH],
+            default => [],
+        };
+    }
 }

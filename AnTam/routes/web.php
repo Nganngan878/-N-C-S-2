@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\ChuyenKhoaController;
 use App\Http\Controllers\DatLichController;
 use App\Http\Controllers\LichHenController;
+use App\Http\Controllers\Staff\LichHenController as StaffLichHenController;
 use App\Http\Controllers\Staff\LoginController as StaffLoginController;
 use App\Http\Controllers\TimBacSiController;
 use Illuminate\Support\Facades\Route;
@@ -52,9 +53,23 @@ Route::middleware('guest')->group(function () {
 
 Route::get('/', fn () => view('auth.home'))->name('trang-chu');
 
-Route::get('/nhan-vien', fn () => view('auth.home'))
+Route::get('/nhan-vien', fn () => redirect()->route('nhan-vien.lich-hen.index'))
     ->middleware(['auth', 'vai_tro:NHAN_VIEN'])
     ->name('nhan-vien.dashboard');
+
+Route::middleware('vai_tro:NHAN_VIEN')
+    ->prefix('nhan-vien')
+    ->name('nhan-vien.')
+    ->group(function () {
+        Route::get('/lich-hen', [StaffLichHenController::class, 'index'])
+            ->name('lich-hen.index');
+        Route::get('/lich-hen/{lichHen}', [StaffLichHenController::class, 'show'])
+            ->whereNumber('lichHen')
+            ->name('lich-hen.show');
+        Route::post('/lich-hen/{lichHen}', [StaffLichHenController::class, 'capNhat'])
+            ->whereNumber('lichHen')
+            ->name('lich-hen.cap-nhat');
+    });
 
 Route::post('/dang-xuat', [LoginController::class, 'destroy'])
     ->middleware('auth')

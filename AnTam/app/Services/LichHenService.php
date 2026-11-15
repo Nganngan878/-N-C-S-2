@@ -93,4 +93,39 @@ class LichHenService
             return $lichHen;
         });
     }
+
+    public function capNhatTrangThaiChoNhanVien(
+        LichHen $lichHen,
+        TrangThaiLichHen $trangThaiMoi,
+        ?string $ghiChuNhanVien = null
+    ): LichHen {
+        return DB::transaction(function () use ($lichHen, $trangThaiMoi, $ghiChuNhanVien) {
+            $lichHen = LichHen::query()
+                ->whereKey($lichHen->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if (! in_array($trangThaiMoi, $lichHen->trang_thai->cacTrangThaiCoTheChuyenDen(), true)) {
+                throw ValidationException::withMessages([
+                    'trang_thai' => 'Không thể chuyển lịch hẹn sang trạng thái này.',
+                ]);
+            }
+
+            if ($trangThaiMoi === TrangThaiLichHen::TU_CHOI && blank($ghiChuNhanVien)) {
+                throw ValidationException::withMessages([
+                    'ghi_chu_nhan_vien' => 'Vui lòng ghi lý do từ chối lịch hẹn.',
+                ]);
+            }
+
+            $lichHen->update([
+                'trang_thai' => $trangThaiMoi,
+                'ma_khung_gio' => $trangThaiMoi === TrangThaiLichHen::TU_CHOI
+                    ? null
+                    : $lichHen->ma_khung_gio,
+                'ghi_chu_nhan_vien' => $ghiChuNhanVien ?? $lichHen->ghi_chu_nhan_vien,
+            ]);
+
+            return $lichHen->refresh();
+        });
+    }
 }

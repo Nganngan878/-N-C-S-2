@@ -37,6 +37,8 @@
                 @else
                     @if(auth()->user()->vai_tro === \App\Enums\VaiTro::BENH_NHAN)
                         <a href="{{ route('lich-hen.index') }}" @class(['active' => request()->routeIs('lich-hen.*')]) @if(request()->routeIs('lich-hen.*')) aria-current="page" @endif>Lịch hẹn của tôi</a>
+                    @elseif(auth()->user()->vai_tro === \App\Enums\VaiTro::NHAN_VIEN)
+                        <a href="{{ route('nhan-vien.lich-hen.index') }}" @class(['active' => request()->routeIs('nhan-vien.lich-hen.*')]) @if(request()->routeIs('nhan-vien.lich-hen.*')) aria-current="page" @endif>Quản lý lịch hẹn</a>
                     @endif
                     <a href="{{ route('trang-chu') }}#tai-khoan">Tài khoản</a>
                 @endguest
