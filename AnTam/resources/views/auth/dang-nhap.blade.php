@@ -27,5 +27,6 @@
 
 <div class="links">
     <a href="{{ route('nhan-vien.login') }}">Đăng nhập nhân viên</a>
+    <a href="{{ route('dang-ky') }}">Đăng ký tài khoản</a>
 </div>
 @endsection

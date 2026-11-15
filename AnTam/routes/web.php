@@ -1,10 +1,13 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Staff\LoginController as StaffLoginController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
+    Route::get('/dang-ky', [RegisterController::class, 'create'])->name('dang-ky');
+    Route::post('/dang-ky', [RegisterController::class, 'store']);
     Route::get('/dang-nhap', fn () => view('auth.dang-nhap'))->name('login');
     Route::post('/dang-nhap', [LoginController::class, 'store']);
 
