@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\ChuyenKhoaController;
 use App\Http\Controllers\DatLichController;
+use App\Http\Controllers\LichHenController;
 use App\Http\Controllers\Staff\LoginController as StaffLoginController;
 use App\Http\Controllers\TimBacSiController;
 use Illuminate\Support\Facades\Route;
@@ -17,6 +18,15 @@ Route::get('/bac-si/{bacSi}', [TimBacSiController::class, 'show'])
     ->name('bac-si.show');
 
 Route::middleware(['auth', 'vai_tro:BENH_NHAN'])->group(function () {
+    Route::get('/lich-cua-toi', [LichHenController::class, 'index'])
+        ->name('lich-hen.index');
+    Route::get('/lich-hen/{lichHen}', [LichHenController::class, 'show'])
+        ->whereNumber('lichHen')
+        ->name('lich-hen.show');
+    Route::post('/lich-hen/{lichHen}/huy', [LichHenController::class, 'huy'])
+        ->whereNumber('lichHen')
+        ->name('lich-hen.huy');
+
     Route::get('/dat-lich/{bacSi}', [DatLichController::class, 'create'])
         ->whereNumber('bacSi')
         ->name('dat-lich.create');

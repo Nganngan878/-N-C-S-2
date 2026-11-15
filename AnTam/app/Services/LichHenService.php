@@ -70,4 +70,27 @@ class LichHenService
             throw $exception;
         }
     }
+
+    public function huyLich(LichHen $lichHen): LichHen
+    {
+        return DB::transaction(function () use ($lichHen) {
+            $lichHen = LichHen::query()
+                ->whereKey($lichHen->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if (! $lichHen->coTheHuy()) {
+                throw ValidationException::withMessages([
+                    'lich_hen' => 'Lịch hẹn này không thể hủy vì đã bắt đầu, kết thúc hoặc không còn chờ khám.',
+                ]);
+            }
+
+            $lichHen->update([
+                'trang_thai' => TrangThaiLichHen::DA_HUY,
+                'ma_khung_gio' => null,
+            ]);
+
+            return $lichHen;
+        });
+    }
 }

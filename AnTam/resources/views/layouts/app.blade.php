@@ -35,6 +35,9 @@
                     <a href="{{ route('login') }}" @class(['active' => request()->routeIs('login')]) @if(request()->routeIs('login')) aria-current="page" @endif>Đăng nhập</a>
                     <a href="{{ route('dang-ky') }}" @class(['active' => request()->routeIs('dang-ky')]) @if(request()->routeIs('dang-ky')) aria-current="page" @endif>Đăng ký</a>
                 @else
+                    @if(auth()->user()->vai_tro === \App\Enums\VaiTro::BENH_NHAN)
+                        <a href="{{ route('lich-hen.index') }}" @class(['active' => request()->routeIs('lich-hen.*')]) @if(request()->routeIs('lich-hen.*')) aria-current="page" @endif>Lịch hẹn của tôi</a>
+                    @endif
                     <a href="{{ route('trang-chu') }}#tai-khoan">Tài khoản</a>
                 @endguest
             </nav>

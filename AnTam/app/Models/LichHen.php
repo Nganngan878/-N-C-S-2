@@ -6,6 +6,7 @@ use App\Enums\TrangThaiLichHen;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Carbon;
 
 class LichHen extends Model
 {
@@ -48,5 +49,15 @@ class LichHen extends Model
     public function phieuDat(): HasOne
     {
         return $this->hasOne(PhieuDatLich::class, 'ma_lich_hen');
+    }
+
+    public function coTheHuy(): bool
+    {
+        return in_array($this->trang_thai, [
+            TrangThaiLichHen::CHO_DUYET,
+            TrangThaiLichHen::DA_DUYET,
+        ], true)
+            && $this->ma_khung_gio !== null
+            && Carbon::parse($this->ngay_kham->toDateString().' '.$this->gio_kham)->isFuture();
     }
 }

@@ -299,6 +299,21 @@ a[aria-disabled="true"] { color: var(--muted); cursor: default; }
 .booking-ticket-code span { color: var(--muted); font-size: 12px; }
 .booking-ticket-code strong { color: var(--brand); font-size: 22px; letter-spacing: .5px; }
 .booking-confirmation .form-actions { text-align: left; }
+.appointment-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.appointment-card { padding: 24px; }
+.appointment-card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.appointment-card-heading > div { display: grid; gap: 5px; }
+.appointment-card-heading > div > strong { color: var(--brand); font-size: 15px; }
+.appointment-card h2 { font-size: 19px; }
+.appointment-card > .muted { margin-top: 5px; font-size: 13px; }
+.appointment-card .details-list { margin-block: 16px; }
+.appointment-card .details-list > div { padding-block: 12px; }
+.appointment-card > .button { width: 100%; }
+.appointment-detail { max-width: 860px; padding: 29px; }
+.appointment-detail .appointment-card-heading { align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+.appointment-detail .details-list { margin-block: 0; }
+.appointment-detail .form-actions form { margin-left: auto; }
+.appointment-cancel-note { margin-top: 18px; color: var(--muted); font-size: 12px; }
 @media (max-width: 760px) {
   .profile-booking-cta { align-items: flex-start; flex-direction: column; padding: 21px; }
   .booking-context { align-items: flex-start; flex-direction: column; padding: 21px; }
@@ -306,6 +321,10 @@ a[aria-disabled="true"] { color: var(--muted); cursor: default; }
   .booking-review dl > div { align-items: flex-start; flex-direction: column; gap: 5px; }
   .booking-review dd { text-align: left; }
   .booking-confirmation .form-actions { align-items: stretch; flex-direction: column; }
+  .appointment-list { grid-template-columns: 1fr; }
+  .appointment-card, .appointment-detail { padding: 21px; }
+  .appointment-detail .form-actions { align-items: stretch; flex-direction: column; }
+  .appointment-detail .form-actions form { margin-left: 0; }
 }
 .mini-doctor { display: flex; align-items: center; gap: 14px; }
 .mini-doctor > .image-placeholder { width: 60px; height: 68px; }
