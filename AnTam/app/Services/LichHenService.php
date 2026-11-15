@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Services;
+
+use App\Enums\TrangThaiLichHen;
+use App\Models\BacSi;
+use App\Models\BenhNhan;
+use App\Models\KhungGioKham;
+use App\Models\LichHen;
+use App\Models\PhieuDatLich;
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+
+class LichHenService
+{
+    public function datLich(BacSi $bacSi, BenhNhan $benhNhan, int $maKhungGio, string $lyDoKham): LichHen
+    {
+        try {
+            return DB::transaction(function () use ($bacSi, $benhNhan, $maKhungGio, $lyDoKham) {
+                $khungGio = KhungGioKham::query()
+                    ->whereKey($maKhungGio)
+                    ->lockForUpdate()
+                    ->first();
+
+                if (
+                    ! $khungGio
+                    || (int) $khungGio->ma_bac_si !== (int) $bacSi->id
+                    || ! $khungGio->trang_thai
+                    || Carbon::parse($khungGio->ngay_kham->toDateString().' '.$khungGio->gio_bat_dau)->lessThanOrEqualTo(now())
+                    || $khungGio->lichHen()->exists()
+                ) {
+                    throw ValidationException::withMessages([
+                        'ma_khung_gio' => 'Khung giờ này không còn trống. Vui lòng chọn khung giờ khác.',
+                    ]);
+                }
+
+                $lichHen = LichHen::create([
+                    'ma_benh_nhan' => $benhNhan->id,
+                    'ma_bac_si' => $bacSi->id,
+                    'ma_khung_gio' => $khungGio->id,
+                    'ngay_kham' => $khungGio->ngay_kham->toDateString(),
+                    'gio_kham' => $khungGio->gio_bat_dau,
+                    'ly_do_kham' => $lyDoKham,
+                    'trang_thai' => TrangThaiLichHen::CHO_DUYET,
+                ]);
+
+                PhieuDatLich::create([
+                    'ma_lich_hen' => $lichHen->id,
+                    'ma_phieu' => 'PDL'.str_pad((string) $lichHen->id, 6, '0', STR_PAD_LEFT),
+                    'ngay_dat' => now(),
+                ]);
+
+                return $lichHen->load(['bacSi.chuyenKhoa', 'khungGio', 'phieuDat']);
+            });
+        } catch (QueryException $exception) {
+            $sqlState = $exception->errorInfo[0] ?? null;
+            $message = strtolower($exception->getMessage());
+
+            if (
+                in_array($sqlState, ['23000', '23505'], true)
+                && str_contains($message, 'ma_khung_gio')
+            ) {
+                throw ValidationException::withMessages([
+                    'ma_khung_gio' => 'Khung giờ này vừa được người khác đặt. Vui lòng chọn khung giờ khác.',
+                ]);
+            }
+
+            throw $exception;
+        }
+    }
+}

@@ -43,7 +43,7 @@ class RegisterController extends Controller
         Auth::login($taiKhoan);
         $request->session()->regenerate();
 
-        return redirect()->route('trang-chu')
+        return redirect()->intended(route('trang-chu'))
             ->with('thanh_cong', 'Đăng ký thành công. Chào mừng bạn đến với An Tâm!');
     }
 }

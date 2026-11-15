@@ -54,4 +54,26 @@
             input.min = new Date().toISOString().slice(0, 10);
         }
     });
+
+    var datLichForm = document.querySelector('[data-dat-lich-form]');
+
+    if (datLichForm) {
+        var tomTatKhungGio = datLichForm.querySelector('[data-booking-slot]');
+        var tomTatLyDo = datLichForm.querySelector('[data-booking-reason]');
+        var lyDoKham = datLichForm.querySelector('[name="ly_do_kham"]');
+        var capNhatTomTat = function () {
+            var khungGioDaChon = datLichForm.querySelector('[name="ma_khung_gio"]:checked');
+
+            tomTatKhungGio.textContent = khungGioDaChon
+                ? khungGioDaChon.getAttribute('data-slot-summary')
+                : 'Chọn khung giờ phía trên';
+            tomTatLyDo.textContent = lyDoKham.value.trim() || 'Chưa nhập lý do khám';
+        };
+
+        datLichForm.querySelectorAll('[name="ma_khung_gio"]').forEach(function (khungGio) {
+            khungGio.addEventListener('change', capNhatTomTat);
+        });
+        lyDoKham.addEventListener('input', capNhatTomTat);
+        capNhatTomTat();
+    }
 })();

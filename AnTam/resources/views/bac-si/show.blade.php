@@ -39,6 +39,18 @@
                 <div><dt>Kinh nghiệm</dt><dd>{{ $bacSi->kinh_nghiem_nam }} năm</dd></div>
             </dl>
         </div>
+        <div class="profile-booking-cta">
+            <p>Chọn ngày và khung giờ phù hợp để gửi yêu cầu đặt lịch khám.</p>
+            @guest
+                <a class="button" href="{{ route('dat-lich.create', $bacSi) }}">Đăng nhập để đặt lịch {!! icon('arrow') !!}</a>
+            @else
+                @if(auth()->user()->vai_tro === \App\Enums\VaiTro::BENH_NHAN)
+                    <a class="button" href="{{ route('dat-lich.create', $bacSi) }}">Đặt lịch khám {!! icon('arrow') !!}</a>
+                @else
+                    <span class="muted">Chức năng đặt lịch dành cho bệnh nhân.</span>
+                @endif
+            @endguest
+        </div>
     </article>
 
     <div class="form-actions">

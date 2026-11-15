@@ -60,6 +60,7 @@
             <span class="home-feature-icon">{!! icon('calendar') !!}</span>
             <h3>Đặt lịch khám</h3>
             <p>Chủ động chọn lịch hẹn để chuẩn bị tốt hơn cho lần thăm khám.</p>
+            <a class="text-link" href="{{ route('bac-si.index') }}">Tìm bác sĩ để đặt lịch {!! icon('arrow') !!}</a>
         </article>
         <article class="home-feature-card">
             <span class="home-feature-icon">{!! icon('document') !!}</span>

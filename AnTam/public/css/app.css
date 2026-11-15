@@ -260,6 +260,53 @@ a[aria-disabled="true"] { color: var(--muted); cursor: default; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 26px; }
 .form-actions { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--border); padding-top: 24px; margin-top: 28px; }
 .booking-panel .form-grid + h3 { margin-top: 33px; }
+.profile-booking-cta { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 30px; border-top: 1px solid var(--border); }
+.profile-booking-cta p { color: var(--muted); font-size: 13px; }
+.booking-context { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 26px; margin-bottom: 24px; }
+.booking-context .mini-doctor { min-width: 0; }
+.booking-patient { display: grid; gap: 5px; font-size: 13px; }
+.booking-patient span { color: var(--muted); }
+.booking-patient strong { font-weight: 600; }
+.booking-panel > h2 { margin-bottom: 8px; }
+.booking-panel > .muted { font-size: 13px; }
+.booking-schedule { display: grid; gap: 21px; margin-top: 22px; }
+.slot-date-group { min-width: 0; padding: 18px 0 0; border: 0; border-top: 1px solid var(--border); }
+.slot-date-group legend { padding: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-top: 13px; }
+.slot-option { display: flex; align-items: flex-start; gap: 11px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; background: #fff; cursor: pointer; }
+.slot-option:focus-within { outline: 2px solid #bed1ae; }
+.slot-option input { width: 18px; height: 18px; flex: 0 0 18px; margin: 2px 0 0; accent-color: var(--brand); }
+.slot-option > span { display: grid; gap: 4px; }
+.slot-option strong { color: var(--ink); font-size: 14px; font-weight: 600; }
+.slot-option small { color: #607754; font-size: 12px; }
+.booking-reason { display: block; margin-top: 27px; }
+.booking-reason textarea { margin-top: 8px; }
+.field-error { margin-top: 7px; color: #9c3d31; font-size: 12px; }
+.booking-review { margin-top: 28px; padding: 22px; border: 1px solid #dce7d1; border-radius: 9px; background: #f7faf3; }
+.booking-review h2 { margin-bottom: 15px; font-size: 17px; }
+.booking-review dl { margin: 0; }
+.booking-review dl > div { display: flex; justify-content: space-between; gap: 20px; padding-block: 9px; border-bottom: 1px solid #e8eee1; font-size: 13px; }
+.booking-review dt { color: var(--muted); }
+.booking-review dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.booking-review > p { margin-top: 14px; color: #607754; font-size: 12px; }
+.booking-confirmation { max-width: 760px; padding: 38px; margin: 22px auto 0; text-align: center; }
+.booking-confirmation-icon { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 18px; border: 1px solid #cfe0c3; border-radius: 50%; background: #edf4e5; color: var(--brand); }
+.booking-confirmation-icon .icon { width: 28px; height: 28px; }
+.booking-confirmation h1 { margin-top: 10px; font-size: 30px; }
+.booking-confirmation > p { max-width: 500px; margin: 10px auto 0; color: var(--muted); font-size: 14px; }
+.booking-ticket { margin-top: 27px; padding: 22px; border: 1px solid var(--border); border-radius: 9px; text-align: left; }
+.booking-ticket-code { display: grid; gap: 5px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+.booking-ticket-code span { color: var(--muted); font-size: 12px; }
+.booking-ticket-code strong { color: var(--brand); font-size: 22px; letter-spacing: .5px; }
+.booking-confirmation .form-actions { text-align: left; }
+@media (max-width: 760px) {
+  .profile-booking-cta { align-items: flex-start; flex-direction: column; padding: 21px; }
+  .booking-context { align-items: flex-start; flex-direction: column; padding: 21px; }
+  .booking-confirmation { padding: 24px; }
+  .booking-review dl > div { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .booking-review dd { text-align: left; }
+  .booking-confirmation .form-actions { align-items: stretch; flex-direction: column; }
+}
 .mini-doctor { display: flex; align-items: center; gap: 14px; }
 .mini-doctor > .image-placeholder { width: 60px; height: 68px; }
 .mini-doctor strong { display: block; font-size: 15px; font-weight: 600; }
