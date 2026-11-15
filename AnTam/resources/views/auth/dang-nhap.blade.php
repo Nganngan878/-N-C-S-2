@@ -1,32 +1,45 @@
-@extends('layouts.auth')
+@extends('layouts.app')
 
-@section('title', 'Đăng nhập bệnh nhân - An Tâm')
+@section('tieu_de', 'Đăng nhập — An Tâm')
+@section('main_class', 'auth-main container')
 
-@section('content')
-<h1>Đăng nhập bệnh nhân</h1>
-<p>Nhập thông tin tài khoản An Tâm của bạn.</p>
+@section('noidung')
+<section class="auth-story">
+    <span class="eyebrow">AN TÂM TRÊN MỌI HÀNH TRÌNH</span>
+    <h1>Một tài khoản.<br>Chăm sóc trọn vẹn.</h1>
+    <p>Chủ động đặt lịch và theo dõi mỗi lần thăm khám của bạn, ở cùng một nơi.</p>
+</section>
 
-@if ($errors->any())
-    <div class="error" role="alert">{{ $errors->first() }}</div>
-@endif
+<section class="panel auth-card">
+    <span class="eyebrow">TÀI KHOẢN BỆNH NHÂN</span>
+    <h2>Đăng nhập</h2>
+    <p class="muted">Chào mừng bạn quay trở lại An Tâm.</p>
 
-<form method="POST" action="{{ route('login') }}">
-    @csrf
-    <label for="ten_dang_nhap">Tên đăng nhập</label>
-    <input id="ten_dang_nhap" name="ten_dang_nhap" value="{{ old('ten_dang_nhap') }}" required autofocus autocomplete="username">
+    @if($errors->any())
+        <div class="alert alert-danger">
+            {!! icon('alert-circle') !!}
+            <span>{{ $errors->first() }}</span>
+        </div>
+    @endif
 
-    <label for="mat_khau">Mật khẩu</label>
-    <input id="mat_khau" name="mat_khau" type="password" required autocomplete="current-password">
+    <form method="POST" action="{{ route('login') }}">
+        @csrf
+        <label>Tên đăng nhập
+            <input type="text" id="ten_dang_nhap" name="ten_dang_nhap" value="{{ old('ten_dang_nhap') }}" required autofocus autocomplete="username" placeholder="Nhập tên đăng nhập">
+        </label>
 
-    <label class="checkbox">
-        <input type="checkbox" name="ghi_nho" value="1">
-        Ghi nhớ đăng nhập
-    </label>
-    <button type="submit">Đăng nhập</button>
-</form>
+        <label>Mật khẩu
+            <input type="password" id="mat_khau" name="mat_khau" required autocomplete="current-password" placeholder="Nhập mật khẩu">
+        </label>
 
-<div class="links">
-    <a href="{{ route('nhan-vien.login') }}">Đăng nhập nhân viên</a>
-    <a href="{{ route('dang-ky') }}">Đăng ký tài khoản</a>
-</div>
+        <label class="checkbox-row">
+            <input type="checkbox" name="ghi_nho" value="1">
+            <span>Ghi nhớ đăng nhập</span>
+        </label>
+
+        <button type="submit" class="button full">Đăng nhập {!! icon('arrow') !!}</button>
+    </form>
+
+    <p class="small muted spaced">Chưa có tài khoản? <a href="{{ route('dang-ky') }}" class="text-link">Đăng ký ngay</a></p>
+</section>
 @endsection

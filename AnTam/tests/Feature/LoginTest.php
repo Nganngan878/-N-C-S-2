@@ -11,7 +11,7 @@ class LoginTest extends TestCase
 {
     public function test_both_login_pages_render(): void
     {
-        $this->get('/dang-nhap')->assertOk()->assertSee('Đăng nhập bệnh nhân');
+        $this->get('/dang-nhap')->assertOk()->assertSee('TÀI KHOẢN BỆNH NHÂN');
         $this->get('/nhan-vien/dang-nhap')->assertOk()->assertSee('Đăng nhập nhân viên');
     }
 

@@ -1,58 +1,77 @@
-@extends('layouts.auth')
+@extends('layouts.app')
 
-@section('title', 'Đăng ký bệnh nhân - An Tâm')
+@section('tieu_de', 'Đăng ký — An Tâm')
+@section('main_class', 'auth-main container')
 
-@section('content')
-<h1>Tạo tài khoản bệnh nhân</h1>
-<p>Điền thông tin để bắt đầu sử dụng An Tâm.</p>
+@section('noidung')
+<section class="auth-story">
+    <span class="eyebrow">AN TÂM TRÊN MỌI HÀNH TRÌNH</span>
+    <h1>Một tài khoản.<br>Chăm sóc trọn vẹn.</h1>
+    <p>Chủ động đặt lịch và theo dõi mỗi lần thăm khám của bạn, ở cùng một nơi.</p>
+</section>
 
-@if ($errors->any())
-    <div class="error" role="alert">
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
+<section class="panel auth-card">
+    <span class="eyebrow">TÀI KHOẢN BỆNH NHÂN</span>
+    <h2>Tạo tài khoản</h2>
+    <p class="muted">Điền thông tin để bắt đầu hành trình chăm sóc sức khỏe.</p>
 
-<form method="POST" action="{{ route('dang-ky') }}">
-    @csrf
-    <label for="ho_ten">Họ và tên</label>
-    <input id="ho_ten" name="ho_ten" value="{{ old('ho_ten') }}" required maxlength="100" autocomplete="name">
+    @if($errors->any())
+        <div class="alert alert-danger">
+            {!! icon('alert-circle') !!}
+            <ul class="alert-list">
+                @foreach($errors->all() as $loi)
+                    <li>{{ $loi }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-    <label for="ngay_sinh">Ngày sinh</label>
-    <input id="ngay_sinh" name="ngay_sinh" type="date" value="{{ old('ngay_sinh') }}" required>
+    <form method="POST" action="{{ route('dang-ky') }}" class="auth-form">
+        @csrf
+        <label>Họ và tên <span class="req">*</span>
+            <input type="text" id="ho_ten" name="ho_ten" value="{{ old('ho_ten') }}" required maxlength="100" autocomplete="name" placeholder="Nhập họ và tên">
+        </label>
 
-    <label for="gioi_tinh">Giới tính</label>
-    <select id="gioi_tinh" name="gioi_tinh" required>
-        <option value="Nam" @selected(old('gioi_tinh', 'Nam') === 'Nam')>Nam</option>
-        <option value="Nữ" @selected(old('gioi_tinh') === 'Nữ')>Nữ</option>
-        <option value="Khác" @selected(old('gioi_tinh') === 'Khác')>Khác</option>
-    </select>
+        <label>Ngày sinh <span class="req">*</span>
+            <input type="date" id="ngay_sinh" name="ngay_sinh" value="{{ old('ngay_sinh') }}" required>
+        </label>
 
-    <label for="so_dien_thoai">Số điện thoại</label>
-    <input id="so_dien_thoai" name="so_dien_thoai" type="tel" value="{{ old('so_dien_thoai') }}" required maxlength="15" autocomplete="tel">
+        <label>Giới tính <span class="req">*</span>
+            <select id="gioi_tinh" name="gioi_tinh" required>
+                <option value="Nam" @selected(old('gioi_tinh', 'Nam') === 'Nam')>Nam</option>
+                <option value="Nữ" @selected(old('gioi_tinh') === 'Nữ')>Nữ</option>
+                <option value="Khác" @selected(old('gioi_tinh') === 'Khác')>Khác</option>
+            </select>
+        </label>
 
-    <label for="dia_chi">Địa chỉ (không bắt buộc)</label>
-    <input id="dia_chi" name="dia_chi" value="{{ old('dia_chi') }}" maxlength="255" autocomplete="street-address">
+        <label>Số điện thoại <span class="req">*</span>
+            <input type="tel" id="so_dien_thoai" name="so_dien_thoai" value="{{ old('so_dien_thoai') }}" required maxlength="15" autocomplete="tel" placeholder="Nhập số điện thoại">
+        </label>
 
-    <label for="email">Email</label>
-    <input id="email" name="email" type="email" value="{{ old('email') }}" required maxlength="255" autocomplete="email">
+        <label>Địa chỉ
+            <input type="text" id="dia_chi" name="dia_chi" value="{{ old('dia_chi') }}" maxlength="255" placeholder="Nhập địa chỉ (không bắt buộc)">
+        </label>
 
-    <label for="ten_dang_nhap">Tên đăng nhập</label>
-    <input id="ten_dang_nhap" name="ten_dang_nhap" value="{{ old('ten_dang_nhap') }}" required minlength="3" maxlength="50" pattern="[a-z0-9_]+" autocomplete="username">
+        <label>Email <span class="req">*</span>
+            <input type="email" id="email" name="email" value="{{ old('email') }}" required autocomplete="email" placeholder="ban@example.com">
+        </label>
 
-    <label for="mat_khau">Mật khẩu</label>
-    <input id="mat_khau" name="mat_khau" type="password" required minlength="8" maxlength="128" autocomplete="new-password">
+        <label>Tên đăng nhập <span class="req">*</span>
+            <input type="text" id="ten_dang_nhap" name="ten_dang_nhap" value="{{ old('ten_dang_nhap') }}" required minlength="3" maxlength="50" pattern="[a-z0-9_]+" title="Chỉ chữ thường, số và dấu gạch dưới" autocomplete="username" placeholder="Nhập tên đăng nhập">
+            <small class="hint">3-50 ký tự, chỉ chữ thường, số và dấu gạch dưới.</small>
+        </label>
 
-    <label for="mat_khau_confirmation">Xác nhận mật khẩu</label>
-    <input id="mat_khau_confirmation" name="mat_khau_confirmation" type="password" required minlength="8" autocomplete="new-password">
+        <label>Mật khẩu <span class="req">*</span>
+            <input type="password" id="mat_khau" name="mat_khau" required minlength="8" autocomplete="new-password" placeholder="Nhập mật khẩu">
+        </label>
 
-    <button type="submit">Đăng ký</button>
-</form>
+        <label>Xác nhận mật khẩu <span class="req">*</span>
+            <input type="password" id="mat_khau_confirmation" name="mat_khau_confirmation" required minlength="8" autocomplete="new-password" placeholder="Nhập lại mật khẩu">
+        </label>
 
-<div class="links">
-    <a href="{{ route('login') }}">Đã có tài khoản? Đăng nhập</a>
-</div>
+        <button type="submit" class="button full">Đăng ký {!! icon('arrow') !!}</button>
+    </form>
+
+    <p class="small muted spaced">Đã có tài khoản? <a href="{{ route('login') }}" class="text-link">Đăng nhập</a></p>
+</section>
 @endsection

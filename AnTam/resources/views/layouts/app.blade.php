@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#216b64">
+    <title>@yield('tieu_de', 'An Tâm')</title>
+    <link rel="icon" href="{{ asset('img/favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Đến nội dung chính</a>
+
+    <div class="topbar">
+        <div class="container">
+            <span>{!! icon('heart') !!} An Tâm — chăm sóc sức khỏe trực tuyến</span>
+            <a href="{{ route('nhan-vien.login') }}">Dành cho nhân viên y tế {!! icon('arrow') !!}</a>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="{{ route('trang-chu') }}" aria-label="An Tâm">
+                <span class="brand-symbol">{!! icon('cross') !!}</span>
+                <span>An<span class="brand-accent">Tâm</span><small>CHĂM SÓC SỨC KHỎE</small></span>
+            </a>
+
+            <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+                <a href="{{ route('login') }}">Đăng nhập</a>
+                <a href="{{ route('dang-ky') }}">Đăng ký</a>
+            </nav>
+
+            @auth
+                <form method="POST" action="{{ route('dang-xuat') }}" class="header-logout">
+                    @csrf
+                    <button type="submit" class="button button-outline header-login">{!! icon('logout') !!} Đăng xuất</button>
+                </form>
+            @else
+                <a href="{{ route('login') }}" class="button header-login">{!! icon('user') !!} Đăng nhập</a>
+            @endauth
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">
+                {!! icon('menu') !!}
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" class="@yield('main_class', 'page-main')">
+        @if (session('thanh_cong'))
+            <div class="container">
+                <div class="alert alert-success">
+                    {!! icon('check') !!}
+                    <span>{{ session('thanh_cong') }}</span>
+                </div>
+            </div>
+        @endif
+        @if (session('loi'))
+            <div class="container">
+                <div class="alert alert-danger">
+                    {!! icon('alert-circle') !!}
+                    <span>{{ session('loi') }}</span>
+                </div>
+            </div>
+        @endif
+
+        @yield('noidung')
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-bottom">
+            <span>© {{ date('Y') }} An Tâm — chăm sóc sức khỏe tận tâm.</span>
+        </div>
+    </footer>
+
+    <script src="{{ asset('js/app.js') }}"></script>
+</body>
+</html>

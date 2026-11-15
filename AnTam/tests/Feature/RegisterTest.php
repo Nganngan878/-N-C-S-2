@@ -13,7 +13,7 @@ class RegisterTest extends TestCase
     {
         $this->get('/dang-ky')
             ->assertOk()
-            ->assertSee('Tạo tài khoản bệnh nhân');
+            ->assertSee('Tạo tài khoản');
     }
 
     public function test_patient_can_register_and_is_logged_in(): void
@@ -26,7 +26,10 @@ class RegisterTest extends TestCase
         $this->assertAuthenticatedAs($account);
         $this->assertSame(VaiTro::BENH_NHAN, $account->vai_tro);
         $this->assertTrue(Hash::check('MatKhau@123', $account->mat_khau));
-        $this->get(route('trang-chu'))->assertOk()->assertSee('Xin chào, benhnhan_moi');
+        $this->get(route('trang-chu'))
+            ->assertOk()
+            ->assertSee('Xin chào,')
+            ->assertSee('benhnhan_moi');
         $this->assertDatabaseHas('benh_nhan', [
             'ma_tai_khoan' => $account->id,
             'ho_ten' => 'Nguyễn Văn Test',
