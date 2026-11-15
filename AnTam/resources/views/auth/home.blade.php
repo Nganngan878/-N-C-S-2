@@ -31,6 +31,15 @@
     </div>
 </section>
 
+<div class="container banner-search-wrap">
+    <form class="banner-search" method="GET" action="{{ route('bac-si.index') }}" aria-label="Tra cứu bác sĩ">
+        <label for="home-search" class="sr-only">Tìm bác sĩ theo tên</label>
+        <span class="search-symbol">{!! icon('search') !!}</span>
+        <input id="home-search" name="tu_khoa" placeholder="Nhập tên bác sĩ hoặc chuyên khoa..." autocomplete="off">
+        <button type="submit" class="button">Tìm kiếm {!! icon('arrow') !!}</button>
+    </form>
+</div>
+
 <section class="section container home-features" id="tinh-nang" aria-labelledby="features-title">
     <div class="section-head">
         <div>
@@ -45,6 +54,7 @@
             <span class="home-feature-icon">{!! icon('search') !!}</span>
             <h3>Tra cứu thông tin</h3>
             <p>Tìm hiểu chuyên khoa và bác sĩ phù hợp với nhu cầu thăm khám.</p>
+            <a class="text-link" href="{{ route('chuyen-khoa.index') }}">Xem chuyên khoa {!! icon('arrow') !!}</a>
         </article>
         <article class="home-feature-card">
             <span class="home-feature-icon">{!! icon('calendar') !!}</span>

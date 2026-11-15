@@ -2,8 +2,18 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\ChuyenKhoaController;
 use App\Http\Controllers\Staff\LoginController as StaffLoginController;
+use App\Http\Controllers\TimBacSiController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/chuyen-khoa', [ChuyenKhoaController::class, 'index'])
+    ->name('chuyen-khoa.index');
+Route::get('/bac-si', [TimBacSiController::class, 'index'])
+    ->name('bac-si.index');
+Route::get('/bac-si/{bacSi}', [TimBacSiController::class, 'show'])
+    ->whereNumber('bacSi')
+    ->name('bac-si.show');
 
 Route::middleware('guest')->group(function () {
     Route::get('/dang-ky', [RegisterController::class, 'create'])->name('dang-ky');

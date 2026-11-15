@@ -29,6 +29,8 @@
             <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
                 <a href="{{ route('trang-chu') }}" @class(['active' => request()->routeIs('trang-chu')]) @if(request()->routeIs('trang-chu')) aria-current="page" @endif>Trang chủ</a>
                 <a href="{{ route('trang-chu') }}#tinh-nang">Khám phá</a>
+                <a href="{{ route('bac-si.index') }}" @class(['active' => request()->routeIs('bac-si.*')]) @if(request()->routeIs('bac-si.*')) aria-current="page" @endif>Tìm bác sĩ</a>
+                <a href="{{ route('chuyen-khoa.index') }}" @class(['active' => request()->routeIs('chuyen-khoa.*')]) @if(request()->routeIs('chuyen-khoa.*')) aria-current="page" @endif>Chuyên khoa</a>
                 @guest
                     <a href="{{ route('login') }}" @class(['active' => request()->routeIs('login')]) @if(request()->routeIs('login')) aria-current="page" @endif>Đăng nhập</a>
                     <a href="{{ route('dang-ky') }}" @class(['active' => request()->routeIs('dang-ky')]) @if(request()->routeIs('dang-ky')) aria-current="page" @endif>Đăng ký</a>
