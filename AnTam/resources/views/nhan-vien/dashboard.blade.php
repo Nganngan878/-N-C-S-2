@@ -16,7 +16,10 @@
             <h1>Bảng điều khiển</h1>
             <p>Theo dõi lịch khám, yêu cầu chờ duyệt và hoạt động trong ngày.</p>
         </div>
-        <a class="button" href="{{ route('nhan-vien.lich-hen.index') }}">Quản lý lịch hẹn {!! icon('arrow') !!}</a>
+        <div>
+            <a class="button" href="{{ route('nhan-vien.lich-hen.index') }}">Quản lý lịch hẹn {!! icon('arrow') !!}</a>
+            <a class="button button-outline" href="{{ route('nhan-vien.bac-si.index') }}">Quản lý bác sĩ</a>
+        </div>
     </div>
 
     <section class="stat-grid" aria-label="Thống kê lịch hẹn">
