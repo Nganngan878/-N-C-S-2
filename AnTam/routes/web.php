@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\ChuyenKhoaController;
 use App\Http\Controllers\DatLichController;
 use App\Http\Controllers\LichHenController;
+use App\Http\Controllers\Staff\BacSiController as StaffBacSiController;
 use App\Http\Controllers\Staff\BenhNhanController as StaffBenhNhanController;
 use App\Http\Controllers\Staff\DashboardController;
 use App\Http\Controllers\Staff\LichHenController as StaffLichHenController;
@@ -63,6 +64,16 @@ Route::middleware('vai_tro:NHAN_VIEN')
     ->prefix('nhan-vien')
     ->name('nhan-vien.')
     ->group(function () {
+        Route::get('/bac-si', [StaffBacSiController::class, 'index'])
+            ->name('bac-si.index');
+        Route::get('/bac-si/them', [StaffBacSiController::class, 'create'])
+            ->name('bac-si.create');
+        Route::post('/bac-si', [StaffBacSiController::class, 'store'])
+            ->name('bac-si.store');
+        Route::delete('/bac-si/{bacSi}', [StaffBacSiController::class, 'destroy'])
+            ->whereNumber('bacSi')
+            ->name('bac-si.destroy');
+
         Route::get('/benh-nhan', [StaffBenhNhanController::class, 'index'])
             ->name('benh-nhan.index');
         Route::get('/benh-nhan/{benhNhan}', [StaffBenhNhanController::class, 'show'])
